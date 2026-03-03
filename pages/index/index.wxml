@@ -1,0 +1,154 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部装饰背景 -->
+  <view class="top-decoration">
+    <view class="decoration-line line-1"></view>
+    <view class="decoration-line line-2"></view>
+  </view>
+
+  <!-- 顶部标题区域 -->
+  <view class="header">
+    <view class="title-wrapper">
+      <view class="title-icon-wrapper">
+        <text class="title-icon">🎊</text>
+      </view>
+      <view class="title-group">
+        <text class="title">神兽识图助手</text>
+        <text class="subtitle">AI智能识别动物与神兽的奥秘</text>
+      </view>
+    </view>
+    <view class="tag-badge">
+      <text class="tag-icon">✨</text>
+      <text class="tag-text">混元AI</text>
+    </view>
+  </view>
+
+  <!-- 主卡片区域 -->
+  <view class="main-card" wx:if="{{!showImage}}">
+    <!-- 装饰元素 -->
+    <view class="card-decoration">
+      <view class="deco-corner deco-tl">🧧</view>
+      <view class="deco-corner deco-tr">🧨</view>
+      <view class="deco-corner deco-bl">🧨</view>
+      <view class="deco-corner deco-br">🧧</view>
+    </view>
+
+    <!-- 占位区域 -->
+    <view class="placeholder-section">
+      <view class="placeholder-content">
+        <view class="placeholder-animation">
+          <text class="placeholder-icon">🐎</text>
+        </view>
+        <text class="placeholder-title">探索动物世界</text>
+        <text class="placeholder-desc">上传或拍摄动物图片，AI将为您揭示其奥秘</text>
+        <view class="placeholder-deco">
+          <text class="deco-text">✨</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片显示区域（独立卡片，移到main-card外） -->
+  <view class="image-card" wx:if="{{displayImagePath}}">
+    <view class="image-wrapper">
+      <image
+        src="{{displayImagePath}}"
+        mode="widthFix"
+        show-menu-by-longpress
+        bindload="onImageLoad"
+        binderror="onImageError"
+      ></image>
+      <view class="image-badge">
+        <text class="badge-icon">📸</text>
+      </view>
+    </view>
+
+    <!-- 加载状态（显示在图片下方） -->
+    <view class="loading-section" wx:if="{{loading}}">
+      <view class="loading-content">
+        <view class="loading-animation">
+          <view class="loading-circle circle-1"></view>
+          <view class="loading-circle circle-2"></view>
+          <view class="loading-circle circle-3"></view>
+          <view class="loading-circle circle-4"></view>
+          <view class="loading-core">
+            <text class="core-icon">🧧</text>
+          </view>
+        </view>
+        <text class="loading-text">AI正在深度识别中...</text>
+        <text class="loading-sub">请稍候片刻 🎊</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 动物emoji展示（独立卡片） -->
+  <view class="emoji-card" wx:if="{{animalEmoji && result}}">
+    <view class="emoji-wrapper">
+      <text class="animal-emoji">{{animalEmoji}}</text>
+      <view class="emoji-sparkles">
+        <text class="sparkle sparkle-1">✨</text>
+        <text class="sparkle sparkle-2">✨</text>
+        <text class="sparkle sparkle-3">✨</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-section">
+    <view class="button-group">
+      <button
+        class="action-button upload-btn"
+        bindtap="chooseImage"
+        hover-class="upload-btn-hover"
+      >
+        <view class="button-icon-wrapper">
+          <text class="button-icon">🖼️</text>
+        </view>
+        <view class="button-text-group">
+          <text class="button-main">上传图片</text>
+          <text class="button-sub">从相册选择</text>
+        </view>
+      </button>
+
+      <button
+        class="action-button camera-btn"
+        bindtap="takePhoto"
+        hover-class="camera-btn-hover"
+      >
+        <view class="button-icon-wrapper">
+          <text class="button-icon">📸</text>
+        </view>
+        <view class="button-text-group">
+          <text class="button-main">拍照识别</text>
+          <text class="button-sub">实时拍摄</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 识别结果区域 -->
+  <view class="result-section" wx:if="{{result && !loading}}">
+    <view class="result-header">
+      <view class="header-left">
+        <text class="result-icon">🎊</text>
+        <text class="result-title">识别结果</text>
+      </view>
+      <view class="header-right">
+        <text class="result-badge">AI分析完成</text>
+      </view>
+    </view>
+    <view class="result-content">
+      <view class="result-text-wrapper">
+        <text class="result-text">{{result}}</text>
+      </view>
+    </view>
+    <view class="result-footer">
+      <text class="footer-tip">🧧 以上内容由混元大模型AI生成，仅供参考</text>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-decoration">
+    <view class="bottom-line"></view>
+  </view>
+</view>
